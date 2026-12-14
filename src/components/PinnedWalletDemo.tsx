@@ -223,7 +223,7 @@ export const PinnedWalletDemo: React.FC = () => {
                   <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#FFFFEB]/65 block">
                     DEMONSTRATION WALLET
                   </span>
-                  <span className="font-mono-tech text-xs text-[#F0D7FF] mt-1 block">
+                  <span className="font-mono-tech text-xs text-[#F6DF78] mt-1 block">
                     CW-DEMO-PREVIEW
                   </span>
                 </div>
@@ -231,7 +231,7 @@ export const PinnedWalletDemo: React.FC = () => {
                 <span
                   className={`font-mono-tech text-[11px] tracking-[0.1em] px-3 py-1.5 rounded-full whitespace-nowrap ${
                     current.deltaTone === 'positive'
-                      ? 'bg-[#F0D7FF] text-[#1A1A1A] font-semibold'
+                      ? 'bg-[#F6DF78] text-[#1A1A1A] font-semibold'
                       : current.deltaTone === 'negative'
                       ? 'bg-[#FFA946] text-[#1A1A1A] font-semibold'
                       : 'bg-[#FFFFEB]/12 text-[#FFFFEB]'
@@ -270,7 +270,7 @@ export const PinnedWalletDemo: React.FC = () => {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {tx.type === 'ADD' && (
-                        <ArrowUpRight className="w-4 h-4 text-[#F0D7FF] shrink-0" />
+                        <ArrowUpRight className="w-4 h-4 text-[#F6DF78] shrink-0" />
                       )}
                       {tx.type === 'SPEND' && (
                         <ArrowDownRight className="w-4 h-4 text-[#FFA946] shrink-0" />
@@ -291,7 +291,7 @@ export const PinnedWalletDemo: React.FC = () => {
                     <span
                       className={`font-mono-tech text-xs sm:text-sm font-semibold tabular-nums shrink-0 ${
                         tx.type === 'ADD'
-                          ? 'text-[#F0D7FF]'
+                          ? 'text-[#F6DF78]'
                           : tx.type === 'SPEND'
                           ? 'text-[#FFA946]'
                           : 'text-[#FFFFEB]'
@@ -303,7 +303,7 @@ export const PinnedWalletDemo: React.FC = () => {
                 ))}
 
                 {activeStage === 3 && (
-                  <div className="flex items-center gap-2 pt-2 font-mono-tech text-[11px] text-[#F0D7FF]">
+                  <div className="flex items-center gap-2 pt-2 font-mono-tech text-[11px] text-[#F6DF78]">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>10 Initial + 20 Added − 5 Spent = 25 Credits Verified</span>
                   </div>

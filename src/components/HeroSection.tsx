@@ -256,7 +256,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[#FFFFEB]/70">
                   LIVE WALLET PREVIEW
                 </p>
-                <p className="font-mono-tech text-xs text-[#F0D7FF] mt-1">
+                <p className="font-mono-tech text-xs text-[#F6DF78] mt-1">
                   {wallet.profile.walletId}
                 </p>
               </div>
@@ -285,7 +285,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="grid grid-cols-3 gap-2.5 pt-5 border-t border-[#FFFFEB]/15 font-mono-tech">
               <div className="rounded-2xl bg-[#FFFFEB]/[0.07] p-3">
                 <span className="flex items-center gap-1 text-[10px] text-[#FFFFEB]/70">
-                  <ArrowUpRight className="w-3 h-3 text-[#F0D7FF]" />
+                  <ArrowUpRight className="w-3 h-3 text-[#F6DF78]" />
                   ADDED
                 </span>
                 <span className="text-sm sm:text-base font-semibold text-[#FFFFEB] tabular-nums mt-1 block">

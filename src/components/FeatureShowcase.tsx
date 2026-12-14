@@ -156,7 +156,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
                   <div className="flex items-center gap-3">
                     <span
                       className={`font-mono-tech text-xs font-semibold ${
-                        isSelected ? 'text-[#F0D7FF]' : 'text-[#034F46]'
+                        isSelected ? 'text-[#F6DF78]' : 'text-[#034F46]'
                       }`}
                     >
                       {feat.num}
@@ -292,7 +292,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
 
               {activeIndex === 3 && (
                 <div className="py-4 space-y-3.5">
-                  <div className="rounded-2xl bg-[#F0D7FF]/55 border border-[#1A1A1A]/10 p-4 space-y-2">
+                  <div className="rounded-2xl bg-[#F6DF78]/55 border border-[#1A1A1A]/10 p-4 space-y-2">
                     <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-[#1A1A1A]">
                       <ShieldCheck className="w-4 h-4 text-[#034F46]" />
                       <span>RECONCILIATION FORMULA</span>

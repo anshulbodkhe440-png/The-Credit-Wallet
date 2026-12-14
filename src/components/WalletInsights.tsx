@@ -72,7 +72,7 @@ export const WalletInsights: React.FC<WalletInsightsProps> = ({ wallet }) => {
                     Transaction Activity Timeline
                   </h3>
                   <p className="font-body text-xs text-[#77776F]">
-                    Live bars for credit additions, spending, and initial allocation
+                    Live bars for additions, refunds, bookings, and spending
                   </p>
                 </div>
               </div>
@@ -80,11 +80,11 @@ export const WalletInsights: React.FC<WalletInsightsProps> = ({ wallet }) => {
               <div className="flex items-center gap-4 font-mono-tech text-[11px] text-[#77776F]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-[#034F46] inline-block" />
-                  ADDED
+                  ADDED / REFUND
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-[#D9483B] inline-block" />
-                  SPENT
+                  SPENT / BOOKING
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-[#1A1A1A] inline-block" />
@@ -100,8 +100,10 @@ export const WalletInsights: React.FC<WalletInsightsProps> = ({ wallet }) => {
                     10,
                     Math.round((tx.amount / maxMagnitude) * 100)
                   );
-                  const isAddition = tx.type === 'CREDIT_ADDITION';
-                  const isSpending = tx.type === 'CREDIT_SPENDING';
+                  const isAddition =
+                    tx.type === 'CREDIT_ADDITION' || tx.type === 'SESSION_REFUND';
+                  const isSpending =
+                    tx.type === 'CREDIT_SPENDING' || tx.type === 'SESSION_BOOKING';
                   const barColor = isAddition
                     ? 'bg-[#034F46]'
                     : isSpending
@@ -165,7 +167,7 @@ export const WalletInsights: React.FC<WalletInsightsProps> = ({ wallet }) => {
           {/* Donut / Circular Progress Visualization */}
           <div className="lg:col-span-4 wf-card-cream rounded-[28px] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 rounded-full bg-[#F0D7FF] flex items-center justify-center text-[#1A1A1A]">
+              <div className="w-9 h-9 rounded-full bg-[#F6DF78] flex items-center justify-center text-[#1A1A1A]">
                 <PieChart className="w-4 h-4" />
               </div>
               <div>
@@ -244,7 +246,7 @@ export const WalletInsights: React.FC<WalletInsightsProps> = ({ wallet }) => {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-[#1A1A1A]">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#034F46]" />
-                  Credits Added
+                  Additions &amp; Refunds
                 </span>
                 <span className="tabular-nums font-semibold text-[#034F46]">
                   +{formatCredits(wallet.totalAdded)} ({Math.round(addedRatio)}%)
@@ -253,7 +255,7 @@ export const WalletInsights: React.FC<WalletInsightsProps> = ({ wallet }) => {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-[#1A1A1A]">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#D9483B]" />
-                  Credits Spent
+                  Spending &amp; Bookings
                 </span>
                 <span className="tabular-nums font-semibold text-[#D9483B]">
                   -{formatCredits(wallet.totalSpent)} ({Math.round(spentRatio)}%)

@@ -27,13 +27,13 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismis
           >
             <div className="flex items-center gap-3 min-w-0">
               {isSuccess && (
-                <CheckCircle2 className="w-4 h-4 text-[#F0D7FF] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#F6DF78] shrink-0" />
               )}
               {isError && (
                 <AlertCircle className="w-4 h-4 text-[#FFA946] shrink-0" />
               )}
               {!isSuccess && !isError && (
-                <Info className="w-4 h-4 text-[#F0D7FF] shrink-0" />
+                <Info className="w-4 h-4 text-[#F6DF78] shrink-0" />
               )}
               <p className="font-mono-tech text-xs tracking-[0.06em] text-[#FFFFEB] leading-snug">
                 {toast.message}

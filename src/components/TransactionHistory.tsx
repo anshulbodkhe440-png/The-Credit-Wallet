@@ -6,6 +6,8 @@ import {
   ArrowDownRight,
   CircleDot,
   FileText,
+  CalendarCheck,
+  RotateCcw,
 } from 'lucide-react';
 import type {
   Transaction,
@@ -25,6 +27,7 @@ const FILTER_OPTIONS: { id: TransactionFilter; label: string }[] = [
   { id: 'ALL', label: 'All Transactions' },
   { id: 'CREDIT_ADDITION', label: 'Credits Added' },
   { id: 'CREDIT_SPENDING', label: 'Credits Spent' },
+  { id: 'SESSIONS', label: 'Session Activity' },
 ];
 
 export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
@@ -46,23 +49,42 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
         return 'Credit Addition';
       case 'CREDIT_SPENDING':
         return 'Credit Spending';
+      case 'SESSION_BOOKING':
+        return 'Session Booking';
+      case 'SESSION_REFUND':
+        return 'Session Refund';
     }
   };
 
   const getAmountDisplay = (tx: Transaction) => {
-    if (tx.type === 'CREDIT_ADDITION') {
+    if (tx.type === 'CREDIT_ADDITION' || tx.type === 'SESSION_REFUND') {
       return `+${formatCredits(tx.amount)}`;
     }
-    if (tx.type === 'CREDIT_SPENDING') {
+    if (tx.type === 'CREDIT_SPENDING' || tx.type === 'SESSION_BOOKING') {
       return `-${formatCredits(tx.amount)}`;
     }
     return formatCredits(tx.amount);
   };
 
   const getTypeStyle = (type: Transaction['type']) => {
-    if (type === 'CREDIT_ADDITION') return 'text-[#034F46]';
-    if (type === 'CREDIT_SPENDING') return 'text-[#D9483B]';
+    if (type === 'CREDIT_ADDITION' || type === 'SESSION_REFUND') return 'text-[#034F46]';
+    if (type === 'CREDIT_SPENDING' || type === 'SESSION_BOOKING') return 'text-[#D9483B]';
     return 'text-[#1A1A1A]';
+  };
+
+  const renderTypeIcon = (type: Transaction['type']) => {
+    switch (type) {
+      case 'CREDIT_ADDITION':
+        return <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />;
+      case 'CREDIT_SPENDING':
+        return <ArrowDownRight className="w-3.5 h-3.5 shrink-0" />;
+      case 'SESSION_BOOKING':
+        return <CalendarCheck className="w-3.5 h-3.5 shrink-0" />;
+      case 'SESSION_REFUND':
+        return <RotateCcw className="w-3.5 h-3.5 shrink-0" />;
+      default:
+        return <CircleDot className="w-3.5 h-3.5 shrink-0" />;
+    }
   };
 
   return (
@@ -79,7 +101,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             Transaction <em className="italic font-normal text-[#034F46]">history</em>.
           </h2>
           <p className="font-body text-[#77776F] text-base sm:text-lg mt-2">
-            Every credit accounted for. Every transaction transparent.
+            Every credit, session booking, and refund accounted for.
           </p>
         </div>
 
@@ -89,7 +111,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             <div
               role="tablist"
               aria-label="Filter transactions"
-              className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EAEAE2] rounded-full"
+              className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EAEAE2] rounded-2xl sm:rounded-full"
             >
               {FILTER_OPTIONS.map((opt) => {
                 const active = filter === opt.id;
@@ -119,7 +141,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search ID or description..."
+                  placeholder="Search ID, booking, or session..."
                   aria-label="Search transaction descriptions and transaction IDs"
                   className="w-full min-h-[42px] wf-input rounded-full pl-10 pr-4 py-2 text-sm text-[#1A1A1A] placeholder:text-[#77776F]"
                 />
@@ -161,7 +183,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   setSearchQuery('');
                   setSort('NEWEST');
                 }}
-                className="mt-5 min-h-[42px] px-6 py-2 rounded-full wf-btn-lavender font-mono-tech text-xs font-semibold cursor-pointer"
+                className="mt-5 min-h-[42px] px-6 py-2 rounded-full wf-btn-yellow font-mono-tech text-xs font-semibold cursor-pointer"
               >
                 CLEAR FILTERS
               </button>
@@ -199,7 +221,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                         <td className="py-4 px-4 font-mono-tech text-xs text-[#77776F] whitespace-nowrap">
                           {tx.time}
                         </td>
-                        <td className="py-4 px-4 font-body text-[#1A1A1A] font-medium max-w-[260px] truncate">
+                        <td className="py-4 px-4 font-body text-[#1A1A1A] font-medium max-w-[280px] truncate">
                           {tx.description}
                         </td>
                         <td className="py-4 px-4 whitespace-nowrap">
@@ -208,15 +230,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                               tx.type
                             )}`}
                           >
-                            {tx.type === 'CREDIT_ADDITION' && (
-                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                            )}
-                            {tx.type === 'CREDIT_SPENDING' && (
-                              <ArrowDownRight className="w-3.5 h-3.5 shrink-0" />
-                            )}
-                            {tx.type === 'INITIAL_BALANCE' && (
-                              <CircleDot className="w-3.5 h-3.5 shrink-0" />
-                            )}
+                            {renderTypeIcon(tx.type)}
                             {getTypeLabel(tx.type)}
                           </span>
                         </td>

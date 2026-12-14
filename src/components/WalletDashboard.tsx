@@ -94,7 +94,7 @@ export const WalletDashboard: React.FC<WalletDashboardProps> = ({
                   <p className="font-mono-tech text-[11px] tracking-[0.18em] text-[#FFFFEB]/75">
                     AVAILABLE BALANCE
                   </p>
-                  <p className="font-mono-tech text-xs text-[#F0D7FF] mt-0.5">
+                  <p className="font-mono-tech text-xs text-[#F6DF78] mt-0.5">
                     {wallet.profile.walletId} · {wallet.profile.displayName}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export const WalletDashboard: React.FC<WalletDashboardProps> = ({
                 {formatCredits(wallet.initialBalance)} Initial +{' '}
                 {formatCredits(wallet.totalAdded)} Added −{' '}
                 {formatCredits(wallet.totalSpent)} Spent ={' '}
-                <span className="text-[#F0D7FF] font-semibold">
+                <span className="text-[#F6DF78] font-semibold">
                   {formatCredits(wallet.currentBalance)} Credits
                 </span>
               </p>
