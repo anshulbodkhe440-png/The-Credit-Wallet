@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --wf-cream: #FFFFEB;
+    --wf-ivory: #F7F6EF;
+    --wf-neutral: #EAEAE2;
+    --wf-ink: #1A1A1A;
+    --wf-black: #000000;
+    --wf-muted: #77776F;
+    --wf-green: #034F46;
+    --wf-lavender: #F0D7FF;
+    --wf-orange: #FFA946;
+    --wf-coral: #D9483B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFFEB;
+    color: #1A1A1A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wispr Flow Editorial Surface Tokens */
+.wf-card {
+  background-color: #F7F6EF;
+  border: 1px solid #E2E1D7;
+  box-shadow: 0 4px 20px rgba(26, 26, 26, 0.03);
+}
+
+.wf-card-cream {
+  background-color: #FFFFEB;
+  border: 1px solid #E2E1D7;
+  box-shadow: 0 6px 24px rgba(26, 26, 26, 0.04);
+}
+
+.wf-card-green {
+  background-color: #034F46;
+  color: #FFFFEB;
+  border: 1px solid rgba(255, 255, 235, 0.14);
+  box-shadow: 0 20px 44px -16px rgba(3, 79, 70, 0.35);
+}
+
+.wf-nav-pill {
+  background-color: rgba(247, 246, 239, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(26, 26, 26, 0.09);
+  box-shadow: 0 8px 30px rgba(26, 26, 26, 0.06);
+}
+
+.wf-input {
+  background-color: #FFFFEB;
+  border: 1px solid #D8D7CD;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wf-input:focus {
+  outline: none;
+  border-color: #034F46;
+  box-shadow: 0 0 0 3px rgba(3, 79, 70, 0.12);
+}
+
+/* Lavender CTA Button */
+.wf-btn-lavender {
+  background-color: #F0D7FF;
+  color: #1A1A1A;
+  border: 1px solid rgba(26, 26, 26, 0.10);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wf-btn-lavender:hover {
+  background-color: #E5C1FF;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(26, 26, 26, 0.14);
+}
+
+.wf-btn-lavender:active {
+  transform: translateY(0);
+}
+
+/* Deep Green Button */
+.wf-btn-green {
+  background-color: #034F46;
+  color: #FFFFEB;
+  border: 1px solid #034F46;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wf-btn-green:hover {
+  background-color: #023C35;
+  transform: translateY(-1px);
+}
+
+/* Secondary Ivory Button */
+.wf-btn-outline {
+  background-color: #FFFFEB;
+  color: #1A1A1A;
+  border: 1px solid #D4D3C8;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wf-btn-outline:hover {
+  background-color: #EAEAE2;
+  border-color: #1A1A1A;
+}
+
+/* Subtle architectural grid lines */
+.wf-subtle-grid {
+  background-image: linear-gradient(to right, rgba(26, 26, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}

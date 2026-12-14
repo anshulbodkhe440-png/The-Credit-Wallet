@@ -1,0 +1,6 @@
+{
+  "name": "CREDIT WALLET",
+  "description": "A futuristic digital credit wallet for managing balances, simulated credit additions, spending, and transparent transaction ledgers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
